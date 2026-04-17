@@ -19,6 +19,7 @@ namespace Hotel_system
         string constr = "Data Source=orcl2;User Id=scott;Password=scott;";
         OracleDataAdapter adapter;
         DataSet ds;
+        OracleCommandBuilder builder;
        
 
         public Form1()
@@ -56,6 +57,11 @@ namespace Hotel_system
        
         }
 
-       
+        private void button2_Click(object sender, EventArgs e)
+        {
+            builder = new OracleCommandBuilder(adapter);
+            adapter.Update(ds.Tables[0]);
+             MessageBox.Show("Update done successfully");
+        }
     }
 }
