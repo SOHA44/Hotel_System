@@ -21,14 +21,17 @@ namespace Hotel_system
         OracleDataAdapter adapter0;
         OracleDataAdapter adapter1;
         OracleDataAdapter adapter2;
+        OracleDataAdapter adapter3;
         DataSet ds;
         DataSet ds0;
         DataSet ds1;
         DataSet ds2;
+        DataSet ds3;
         OracleCommandBuilder builder;
         OracleCommandBuilder builder0;
         OracleCommandBuilder builder1;
         OracleCommandBuilder builder2;
+        OracleCommandBuilder builder3;
 
         public Form1()
         {
@@ -55,7 +58,12 @@ namespace Hotel_system
             ds2 = new DataSet();
             adapter2.Fill(ds2, "Reservations");
 
-       
+            string query3 = "SELECT * FROM Payments";
+            adapter3 = new OracleDataAdapter(query3, constr);
+
+            ds3 = new DataSet();
+            adapter3.Fill(ds3, "Payments");
+
 
         }
 
@@ -80,6 +88,7 @@ namespace Hotel_system
         }
 
         int selectedRoomID;
+        int selectedprice;
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 
@@ -87,7 +96,8 @@ namespace Hotel_system
                 {
                     DataGridViewRow row = dataGridView1.Rows[e.RowIndex];
                     selectedRoomID = Convert.ToInt32(row.Cells["room_id"].Value);
-                }
+                   selectedprice = Convert.ToInt32(row.Cells["price"].Value);
+            }
 
         }
         // booking rooms
@@ -107,6 +117,17 @@ namespace Hotel_system
             OracleConnection con = new OracleConnection(constr);
             con.Open();
             string com = "SELECT guest_seq.NEXTVAL FROM dual";
+            OracleCommand cmd = new OracleCommand(com, con);
+            int id = Convert.ToInt32(cmd.ExecuteScalar());
+
+            con.Close();
+            return id;
+        }
+        private int GetNextpaymentID()
+        {
+            OracleConnection con = new OracleConnection(constr);
+            con.Open();
+            string com = "SELECT payment_seq.NEXTVAL FROM dual";
             OracleCommand cmd = new OracleCommand(com, con);
             int id = Convert.ToInt32(cmd.ExecuteScalar());
 
@@ -141,11 +162,7 @@ namespace Hotel_system
             guestRow["phone"] = textBox3.Text;
             guestRow["email"] = textBox4.Text;
 
-            dtGuests.Rows.Add(guestRow);
-
-            builder1 = new OracleCommandBuilder(adapter1);
-            adapter1.Update(ds1, "Guests");
-
+     
 
             ////////////////////////////////////////////
             // Insert Reservation
@@ -160,11 +177,8 @@ namespace Hotel_system
             resRow["check_out_date"] = dateTimePicker2.Value;
             resRow["status"] = "Booked";
 
-            dtRes.Rows.Add(resRow);
-
-            builder2 = new OracleCommandBuilder(adapter2);
-            adapter2.Update(ds2, "Reservations");
-            //////////////
+          
+            ///////rooms///////
             DataTable dtRooms = ds0.Tables["Rooms"];
 
             DataRow[] row = dtRooms.Select("room_id = " + selectedRoomID.ToString());
@@ -174,12 +188,41 @@ namespace Hotel_system
                 row[0]["status"] = "Occupied";
             }
 
-           builder0 = new OracleCommandBuilder(adapter0);
-           adapter0.Update(ds0, "Rooms");
+           
+            ////////////payment/////////////
+            DataTable dtpay = ds3.Tables["Payments"];
+            DataRow payRow = dtpay.NewRow();
+            payRow["payment_id"] = GetNextpaymentID();
+            payRow["reservation_id"] = GetNextReservationID();
+            DateTime checkinDate = dateTimePicker1.Value;
+            DateTime checkoutDate = dateTimePicker2.Value;
+
+            TimeSpan duration = checkoutDate - checkinDate;
+            int days = duration.Days;
+            payRow["amount"] = selectedprice * days;
+            payRow["payment_method"] = "Card";
+
+        
             MessageBox.Show("Reservation added successfully");
-            guestRow["full_name"] = "";
-            guestRow["phone"] = "";
-            guestRow["email"] = "";
+            textBox2.Text = "";
+            textBox3.Text = "";
+            textBox4.Text = "";
+
+            // update db 
+            dtGuests.Rows.Add(guestRow);
+            builder1 = new OracleCommandBuilder(adapter1);
+            adapter1.Update(ds1, "Guests");
+
+            dtRes.Rows.Add(resRow);
+            builder2 = new OracleCommandBuilder(adapter2);
+            adapter2.Update(ds2, "Reservations");
+
+            builder0 = new OracleCommandBuilder(adapter0);
+            adapter0.Update(ds0, "Rooms");
+
+            dtpay.Rows.Add(payRow);
+            builder3 = new OracleCommandBuilder(adapter3);
+            adapter3.Update(ds3, "payments");
         }
     }
 }
