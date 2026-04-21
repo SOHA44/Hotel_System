@@ -16,7 +16,8 @@ namespace Hotel_system
 {
     public partial class Form1 : Form
     {
-        string constr = "Data Source=orcl2;User Id=scott;Password=scott;";
+        string constr = login.constr;
+        bool open = false;
         OracleDataAdapter adapter;
         OracleDataAdapter adapter0;
         OracleDataAdapter adapter1;
@@ -223,6 +224,20 @@ namespace Hotel_system
             dtpay.Rows.Add(payRow);
             builder3 = new OracleCommandBuilder(adapter3);
             adapter3.Update(ds3, "payments");
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            Application.OpenForms[0].Show();
+            open = true;
+
+            this.Close();
+        }
+
+        private void Form1_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            if(!open)
+                Application.Exit();
         }
     }
 }
