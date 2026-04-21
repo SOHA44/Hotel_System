@@ -107,7 +107,7 @@
             this.label4.AutoSize = true;
             this.label4.BackColor = System.Drawing.SystemColors.ActiveCaption;
             this.label4.Font = new System.Drawing.Font("Script MT Bold", 28F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(309, 460);
+            this.label4.Location = new System.Drawing.Point(120, 503);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(545, 67);
             this.label4.TabIndex = 7;
@@ -117,7 +117,7 @@
             // 
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Script MT Bold", 14F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(413, 541);
+            this.label5.Location = new System.Drawing.Point(561, 590);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(317, 34);
             this.label5.TabIndex = 8;
