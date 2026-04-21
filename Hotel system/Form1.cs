@@ -76,7 +76,10 @@ namespace Hotel_system
             ds = new DataSet();
             adapter.Fill(ds);
             dataGridView1.DataSource = ds.Tables[0];
-
+            textBox2.Text = "";
+            textBox3.Text = "";
+            textBox4.Text = "";
+            textBox5.Text = "";
         }
  
         //update rooms
@@ -199,14 +202,13 @@ namespace Hotel_system
 
             TimeSpan duration = checkoutDate - checkinDate;
             int days = duration.Days;
-            payRow["amount"] = selectedprice * days;
+            int totalprice = selectedprice * days; ;
+            payRow["amount"] = totalprice;
             payRow["payment_method"] = "Card";
-
-        
+            textBox5.Text = totalprice.ToString();
+      
             MessageBox.Show("Reservation added successfully");
-            textBox2.Text = "";
-            textBox3.Text = "";
-            textBox4.Text = "";
+           
 
             // update db 
             dtGuests.Rows.Add(guestRow);
@@ -224,5 +226,6 @@ namespace Hotel_system
             builder3 = new OracleCommandBuilder(adapter3);
             adapter3.Update(ds3, "payments");
         }
+          
     }
 }
