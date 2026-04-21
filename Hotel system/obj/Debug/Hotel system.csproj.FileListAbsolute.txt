@@ -10,3 +10,16 @@ D:\Hotel system\Hotel system\obj\Debug\Hotel system.csproj.CoreCompileInputs.cac
 D:\Hotel system\Hotel system\obj\Debug\Hotel system.exe
 D:\Hotel system\Hotel system\obj\Debug\Hotel system.pdb
 D:\Hotel system\Hotel system\obj\Debug\Hotel system.csproj.CopyComplete
+C:\Users\Maro\Desktop\Hotel_System\Hotel system\bin\Debug\Hotel system.exe.config
+C:\Users\Maro\Desktop\Hotel_System\Hotel system\bin\Debug\Hotel system.exe
+C:\Users\Maro\Desktop\Hotel_System\Hotel system\bin\Debug\Hotel system.pdb
+C:\Users\Maro\Desktop\Hotel_System\Hotel system\obj\Debug\Hotel system.csproj.AssemblyReference.cache
+C:\Users\Maro\Desktop\Hotel_System\Hotel system\obj\Debug\Hotel_system.Form1.resources
+C:\Users\Maro\Desktop\Hotel_System\Hotel system\obj\Debug\Hotel_system.Guest.resources
+C:\Users\Maro\Desktop\Hotel_System\Hotel system\obj\Debug\Hotel_system.login.resources
+C:\Users\Maro\Desktop\Hotel_System\Hotel system\obj\Debug\Hotel_system.Properties.Resources.resources
+C:\Users\Maro\Desktop\Hotel_System\Hotel system\obj\Debug\Hotel_system.register.resources
+C:\Users\Maro\Desktop\Hotel_System\Hotel system\obj\Debug\Hotel system.csproj.GenerateResource.cache
+C:\Users\Maro\Desktop\Hotel_System\Hotel system\obj\Debug\Hotel system.csproj.CoreCompileInputs.cache
+C:\Users\Maro\Desktop\Hotel_System\Hotel system\obj\Debug\Hotel system.exe
+C:\Users\Maro\Desktop\Hotel_System\Hotel system\obj\Debug\Hotel system.pdb
