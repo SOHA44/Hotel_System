@@ -18,12 +18,17 @@ namespace Hotel_system
     {
         string constr = "Data Source=orcl2;User Id=scott;Password=scott;";
         OracleDataAdapter adapter;
+        OracleDataAdapter adapter0;
         OracleDataAdapter adapter1;
+        OracleDataAdapter adapter2;
         DataSet ds;
-      
+        DataSet ds0;
+        DataSet ds1;
+        DataSet ds2;
         OracleCommandBuilder builder;
+        OracleCommandBuilder builder0;
         OracleCommandBuilder builder1;
-
+        OracleCommandBuilder builder2;
 
         public Form1()
         {
@@ -31,6 +36,26 @@ namespace Hotel_system
         }
         private void Form1_Load(object sender, EventArgs e)
         {
+            string query= "SELECT * FROM Rooms";
+            adapter0 = new OracleDataAdapter(query, constr);
+
+            ds0 = new DataSet();
+            adapter0.Fill(ds0, "Rooms");
+
+            string query1 = "SELECT * FROM Guests";
+            adapter1 = new OracleDataAdapter(query1, constr);
+
+            ds1 = new DataSet();
+            adapter1.Fill(ds1, "Guests");
+
+
+            string query2 = "SELECT * FROM Reservations";
+            adapter2 = new OracleDataAdapter(query2, constr);
+
+            ds2 = new DataSet();
+            adapter2.Fill(ds2, "Reservations");
+
+       
 
         }
 
@@ -45,48 +70,7 @@ namespace Hotel_system
             dataGridView1.DataSource = ds.Tables[0];
 
         }
-        DateTime chin;
-        DateTime chout;
-        DataRow newRow;
-        private void dateTimePicker1_ValueChanged(object sender, EventArgs e)
-        {
-            chin = dateTimePicker1.Value;
-        }
-
-        private void dateTimePicker2_ValueChanged(object sender, EventArgs e)
-        {
-
-            chout = dateTimePicker2.Value;
-        }
-        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-            //string sql = "SELECT * FROM Reservations";
-            //adapter1 = new OracleDataAdapter(sql, constr);
-            //builder1 = new OracleCommandBuilder(adapter1);
-            //ds1 = new DataSet();
-            //adapter1.Fill(ds1, "Reservations");
-
-            //DataGridViewRow row = dataGridView1.Rows[e.RowIndex];
-            //int roomId = Convert.ToInt32(row.Cells["room_id"].Value);
-
-            //// Create new row in Reservations table
-            //DataRow newRow = ds1.Tables["Reservations"].NewRow();
-            //newRow["reservation_id"] = textBox5.Text.ToString(); // must be unique
-            //newRow["room_id"] = roomId;
-            //newRow["guest_name"] = textBox2.Text.ToString();
-            //newRow["check_in_date"] = chin;
-            //newRow["check_out_date"] = chout;
-            //newRow["status"] = "Booked";
-
-            //ds1.Tables["Reservations"].Rows.Add(newRow);
-
-            //// Push changes back to DB
-            //adapter1.Update(ds1.Tables["Reservations"]);
-
-            //MessageBox.Show("Room booked successfully");
-
-
-        }
+ 
         //update rooms
         private void button2_Click(object sender, EventArgs e)
         {
@@ -94,22 +78,108 @@ namespace Hotel_system
             adapter.Update(ds.Tables[0]);
              MessageBox.Show("Update done successfully");
         }
+
+        int selectedRoomID;
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+                if (e.RowIndex >= 0)
+                {
+                    DataGridViewRow row = dataGridView1.Rows[e.RowIndex];
+                    selectedRoomID = Convert.ToInt32(row.Cells["room_id"].Value);
+                }
+
+        }
         // booking rooms
+        private int GetNextReservationID()
+        {
+            OracleConnection con = new OracleConnection(constr);
+            con.Open();
+            string com = "SELECT reservation_seq.NEXTVAL FROM dual";
+            OracleCommand cmd = new OracleCommand(com, con);
+            int id = Convert.ToInt32(cmd.ExecuteScalar());
+
+            con.Close();
+            return id;
+        }
+        private int GetNextguestID()
+        {
+            OracleConnection con = new OracleConnection(constr);
+            con.Open();
+            string com = "SELECT guest_seq.NEXTVAL FROM dual";
+            OracleCommand cmd = new OracleCommand(com, con);
+            int id = Convert.ToInt32(cmd.ExecuteScalar());
+
+            con.Close();
+            return id;
+        }
         private void button1_Click(object sender, EventArgs e)
         {
-        
-        }
-        // save info 
-        private void button3_Click(object sender, EventArgs e)
-        {
-           string sql = "SELECT * FROM Guests";
-            adapter1 = new OracleDataAdapter(sql, constr);
-            builder1 = new OracleCommandBuilder(adapter1);
-            ds = new DataSet();
-            adapter1.Fill(ds);
-            adapter1.Update(ds.Tables[0]);
-             MessageBox.Show("Guest info saved successfully");
+            if (selectedRoomID == 0)
+            {
+                MessageBox.Show("Select a room first");
+                return;
+            }
 
+            if (dateTimePicker2.Value <= dateTimePicker1.Value)
+            {
+                MessageBox.Show("Invalid dates");
+                return;
+            }
+
+            
+            int guestID = GetNextguestID();
+
+            ////////////////////////////////////////////
+            // Insert Guest
+            DataTable dtGuests = ds1.Tables["Guests"];
+            DataRow guestRow = dtGuests.NewRow();
+
+            guestRow["guest_id"] = guestID;
+            guestRow["user_id"] = DBNull.Value;
+            guestRow["full_name"] = textBox2.Text;
+            guestRow["phone"] = textBox3.Text;
+            guestRow["email"] = textBox4.Text;
+
+            dtGuests.Rows.Add(guestRow);
+
+            builder1 = new OracleCommandBuilder(adapter1);
+            adapter1.Update(ds1, "Guests");
+
+
+            ////////////////////////////////////////////
+            // Insert Reservation
+            DataTable dtRes = ds2.Tables["Reservations"];
+            DataRow resRow = dtRes.NewRow();
+
+            resRow["reservation_id"] = GetNextReservationID();
+            resRow["room_id"] = selectedRoomID;
+            resRow["guest_id"] = guestID;
+            resRow["full_name"] = textBox2.Text;
+            resRow["check_in_date"] = dateTimePicker1.Value;
+            resRow["check_out_date"] = dateTimePicker2.Value;
+            resRow["status"] = "Booked";
+
+            dtRes.Rows.Add(resRow);
+
+            builder2 = new OracleCommandBuilder(adapter2);
+            adapter2.Update(ds2, "Reservations");
+            //////////////
+            DataTable dtRooms = ds0.Tables["Rooms"];
+
+            DataRow[] row = dtRooms.Select("room_id = " + selectedRoomID.ToString());
+
+            if (row.Length > 0)
+            {
+                row[0]["status"] = "Occupied";
+            }
+
+           builder0 = new OracleCommandBuilder(adapter0);
+           adapter0.Update(ds0, "Rooms");
+            MessageBox.Show("Reservation added successfully");
+            guestRow["full_name"] = "";
+            guestRow["phone"] = "";
+            guestRow["email"] = "";
         }
     }
 }
