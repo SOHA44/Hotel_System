@@ -16,7 +16,7 @@ namespace Hotel_system
 {
     public partial class Form1 : Form
     {
-       string constr = "Data Source=orcl2;User Id=scott;Password=scott;";
+        string constr = login.constr;
         bool open = false;
         OracleDataAdapter adapter;
         OracleDataAdapter adapter0;
@@ -80,7 +80,7 @@ namespace Hotel_system
             textBox2.Text = "";
             textBox3.Text = "";
             textBox4.Text = "";
-            textBox5.Text = "";
+            textBox6.Text = "";
         }
  
         //update rooms
@@ -206,7 +206,7 @@ namespace Hotel_system
             int totalprice = selectedprice * days; ;
             payRow["amount"] = totalprice;
             payRow["payment_method"] = "Card";
-            textBox5.Text = totalprice.ToString();
+            textBox6.Text = totalprice.ToString();
       
             MessageBox.Show("Reservation added successfully");
            
@@ -227,7 +227,7 @@ namespace Hotel_system
             builder3 = new OracleCommandBuilder(adapter3);
             adapter3.Update(ds3, "payments");
         }
-
+          
 
         private void button3_Click(object sender, EventArgs e)
         {

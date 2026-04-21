@@ -89,5 +89,7 @@ namespace Hotel_system
             reg.Show();
             this.Hide();
         }
+
+      
     }
 }
