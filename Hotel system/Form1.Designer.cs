@@ -50,13 +50,13 @@
             this.textBox2 = new System.Windows.Forms.TextBox();
             this.textBox3 = new System.Windows.Forms.TextBox();
             this.textBox4 = new System.Windows.Forms.TextBox();
-<<<<<<< HEAD
+
             this.label13 = new System.Windows.Forms.Label();
             this.textBox5 = new System.Windows.Forms.TextBox();
             this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
-=======
-            this.button3 = new System.Windows.Forms.Button();
->>>>>>> 069f55247113049bfff38a6b92e83c0baad20234
+
+          
+
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -86,20 +86,20 @@
             // 
             this.dataGridView1.BackgroundColor = System.Drawing.SystemColors.ControlLightLight;
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-<<<<<<< HEAD
+
             this.dataGridView1.Location = new System.Drawing.Point(13, 220);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 62;
             this.dataGridView1.RowTemplate.Height = 28;
             this.dataGridView1.Size = new System.Drawing.Size(877, 191);
-=======
+
             this.dataGridView1.Location = new System.Drawing.Point(8, 145);
             this.dataGridView1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 62;
             this.dataGridView1.RowTemplate.Height = 28;
             this.dataGridView1.Size = new System.Drawing.Size(527, 116);
->>>>>>> 069f55247113049bfff38a6b92e83c0baad20234
+
             this.dataGridView1.TabIndex = 3;
             this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
             // 
@@ -120,12 +120,12 @@
             this.button1.AutoSize = true;
             this.button1.BackColor = System.Drawing.SystemColors.ControlDark;
             this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-<<<<<<< HEAD
+
             this.button1.Location = new System.Drawing.Point(139, 674);
-=======
+
             this.button1.Location = new System.Drawing.Point(128, 448);
             this.button1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
->>>>>>> 069f55247113049bfff38a6b92e83c0baad20234
+
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(114, 27);
             this.button1.TabIndex = 5;
@@ -275,12 +275,12 @@
             // textBox2
             // 
             this.textBox2.BackColor = System.Drawing.SystemColors.HighlightText;
-<<<<<<< HEAD
+
             this.textBox2.Location = new System.Drawing.Point(177, 494);
-=======
+
             this.textBox2.Location = new System.Drawing.Point(112, 322);
             this.textBox2.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
->>>>>>> 069f55247113049bfff38a6b92e83c0baad20234
+
             this.textBox2.Name = "textBox2";
             this.textBox2.Size = new System.Drawing.Size(185, 20);
             this.textBox2.TabIndex = 21;
@@ -288,12 +288,12 @@
             // textBox3
             // 
             this.textBox3.BackColor = System.Drawing.SystemColors.HighlightText;
-<<<<<<< HEAD
+
             this.textBox3.Location = new System.Drawing.Point(177, 602);
-=======
+
             this.textBox3.Location = new System.Drawing.Point(112, 391);
             this.textBox3.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
->>>>>>> 069f55247113049bfff38a6b92e83c0baad20234
+
             this.textBox3.Name = "textBox3";
             this.textBox3.Size = new System.Drawing.Size(185, 20);
             this.textBox3.TabIndex = 22;
@@ -301,17 +301,17 @@
             // textBox4
             // 
             this.textBox4.BackColor = System.Drawing.SystemColors.HighlightText;
-<<<<<<< HEAD
+
             this.textBox4.Location = new System.Drawing.Point(177, 550);
-=======
+
             this.textBox4.Location = new System.Drawing.Point(112, 356);
             this.textBox4.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
->>>>>>> 069f55247113049bfff38a6b92e83c0baad20234
+
             this.textBox4.Name = "textBox4";
             this.textBox4.Size = new System.Drawing.Size(185, 20);
             this.textBox4.TabIndex = 23;
             // 
-<<<<<<< HEAD
+
             // label13
             // 
             this.label13.AutoSize = true;
@@ -335,32 +335,25 @@
             this.contextMenuStrip1.ImageScalingSize = new System.Drawing.Size(24, 24);
             this.contextMenuStrip1.Name = "contextMenuStrip1";
             this.contextMenuStrip1.Size = new System.Drawing.Size(61, 4);
-=======
+
             // button3
             // 
-            this.button3.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button3.Location = new System.Drawing.Point(516, 6);
-            this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(82, 30);
-            this.button3.TabIndex = 24;
-            this.button3.Text = "Logout";
-            this.button3.UseVisualStyleBackColor = true;
-            this.button3.Click += new System.EventHandler(this.button3_Click);
->>>>>>> 069f55247113049bfff38a6b92e83c0baad20234
+
+
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.InactiveCaption;
-<<<<<<< HEAD
+
             this.ClientSize = new System.Drawing.Size(915, 761);
             this.Controls.Add(this.textBox5);
             this.Controls.Add(this.label13);
-=======
+
             this.ClientSize = new System.Drawing.Size(610, 495);
-            this.Controls.Add(this.button3);
->>>>>>> 069f55247113049bfff38a6b92e83c0baad20234
+          //  this.Controls.Add(this.button3);
+
             this.Controls.Add(this.textBox4);
             this.Controls.Add(this.textBox3);
             this.Controls.Add(this.textBox2);
@@ -416,13 +409,13 @@
         private System.Windows.Forms.TextBox textBox2;
         private System.Windows.Forms.TextBox textBox3;
         private System.Windows.Forms.TextBox textBox4;
-<<<<<<< HEAD
+
         private System.Windows.Forms.Label label13;
         private System.Windows.Forms.TextBox textBox5;
         private System.Windows.Forms.ContextMenuStrip contextMenuStrip1;
-=======
+
         private System.Windows.Forms.Button button3;
->>>>>>> 069f55247113049bfff38a6b92e83c0baad20234
+
     }
 }
 
