@@ -17,23 +17,6 @@ namespace Hotel_system
         string constr = login.constr;
         int user_id = login.user_id;
         bool open = false;
-        OracleDataAdapter adapter;   // Search
-        OracleDataAdapter adapter0;  // Rooms
-        OracleDataAdapter adapter1;  // Guests
-        OracleDataAdapter adapter2;  // Reservations
-        OracleDataAdapter adapter3;  // Payments
-
-        DataSet ds;
-        DataSet ds0;
-        DataSet ds1;
-        DataSet ds2;
-        DataSet ds3;
-
-        OracleCommandBuilder builder;
-        OracleCommandBuilder builder0;
-        OracleCommandBuilder builder1;
-        OracleCommandBuilder builder2;
-        OracleCommandBuilder builder3;
 
         int selectedRoomID;
         int selectedprice;
@@ -61,34 +44,10 @@ namespace Hotel_system
             if (data.Read())
             {
                 label2.Text = data[0].ToString();
-                conn.Dispose();
-
             }
-            string query0 = "SELECT * FROM Rooms";
-            adapter0 = new OracleDataAdapter(query0, constr);
-            ds0 = new DataSet();
-            adapter0.Fill(ds0, "Rooms");
-
-            string query1 = "SELECT * FROM Guests";
-            adapter1 = new OracleDataAdapter(query1, constr);
-            ds1 = new DataSet();
-            adapter1.Fill(ds1, "Guests");
-
-            string query2 = "SELECT * FROM Reservations";
-            adapter2 = new OracleDataAdapter(query2, constr);
-            ds2 = new DataSet();
-            adapter2.Fill(ds2, "Reservations");
-
-            string query3 = "SELECT * FROM Payments";
-            adapter3 = new OracleDataAdapter(query3, constr);
-            ds3 = new DataSet();
-            adapter3.Fill(ds3, "Payments");
-
+            data.Close();
+            conn.Close();
         }
-
-
-
-
         private void button1_Click(object sender, EventArgs e)
         {
             Application.OpenForms[0].Show();
@@ -98,17 +57,27 @@ namespace Hotel_system
 
         private void textBox6_TextChanged(object sender, EventArgs e)
         {
-            string comstr = "SELECT * FROM Rooms WHERE LOWER(room_type) = LOWER(:type) AND status = 'Available'";
-            adapter = new OracleDataAdapter(comstr, constr);
-            adapter.SelectCommand.Parameters.Add("type", textBox6.Text);
-            ds = new DataSet();
-            adapter.Fill(ds);
-            dataGridView1.DataSource = ds.Tables[0];
+            OracleConnection conn = new OracleConnection(constr);
+            conn.Open();
 
-            textBox2.Text = "";
-            textBox3.Text = "";
-            textBox4.Text = "";
-            textBox5.Text = "";
+            string sql = "SELECT * FROM Rooms WHERE LOWER(room_type)=LOWER(:type) AND status='Available'";
+
+            OracleCommand cmd = new OracleCommand();
+            cmd.Connection = conn;
+            cmd.CommandText = sql;
+            cmd.CommandType = CommandType.Text;
+
+            cmd.Parameters.Add("type", textBox6.Text);
+
+            OracleDataReader dr = cmd.ExecuteReader();
+
+            DataTable dt = new DataTable();
+            dt.Load(dr);
+
+            dataGridView1.DataSource = dt;
+
+            dr.Close();
+            conn.Close();
         }
 
 
@@ -164,70 +133,97 @@ namespace Hotel_system
                 MessageBox.Show("Select a room first");
                 return;
             }
+
             if (dateTimePicker2.Value <= dateTimePicker1.Value)
             {
                 MessageBox.Show("Invalid dates");
                 return;
             }
 
-            int guestID = GetNextguestID();
-            int reservationID = GetNextReservationID();
-            int paymentID = GetNextpaymentID();
+            OracleConnection conn = new OracleConnection(constr);
 
-            // Insert Guest
-            DataTable dtGuests = ds1.Tables["Guests"];
-            DataRow guestRow = dtGuests.NewRow();
-            guestRow["guest_id"] = guestID;
-            guestRow["user_id"] = user_id;
-            guestRow["full_name"] = textBox2.Text;
-            guestRow["phone"] = textBox3.Text;
-            guestRow["email"] = textBox4.Text;
-            // Insert Reservation
-            DataTable dtRes = ds2.Tables["Reservations"];
-            DataRow resRow = dtRes.NewRow();
-            resRow["reservation_id"] = reservationID;
-            resRow["room_id"] = selectedRoomID;
-            resRow["guest_id"] = guestID;
-            resRow["full_name"] = textBox2.Text;
-            resRow["check_in_date"] = dateTimePicker1.Value;
-            resRow["check_out_date"] = dateTimePicker2.Value;
-            resRow["status"] = "Booked";
+            try
+            {
+                conn.Open();
 
-            // Update Room ( Occupied)
-            DataTable dtRooms = ds0.Tables["Rooms"];
-            DataRow[] roomRows = dtRooms.Select("room_id = " + selectedRoomID.ToString());
-            if (roomRows.Length > 0)
-                roomRows[0]["status"] = "Occupied";
-            // Insert Payment
-            DataTable dtpay = ds3.Tables["Payments"];
-            DataRow payRow = dtpay.NewRow();
-            payRow["payment_id"] = paymentID;
-            payRow["reservation_id"] = reservationID;
-            int days = (dateTimePicker2.Value - dateTimePicker1.Value).Days;
-            int totalprice = selectedprice * days;
-            payRow["amount"] = totalprice;
-            payRow["payment_method"] = "Card";
-            textBox4.Text = totalprice.ToString();
-            lastReservationID = reservationID;
-            MessageBox.Show("Reservation added successfully");
+                int guestID = GetNextguestID();
+                int reservationID = GetNextReservationID();
+                int paymentID = GetNextpaymentID();
+                // Insert Guest
+                OracleCommand guestCmd = new OracleCommand();
+                guestCmd.Connection = conn;
+                guestCmd.CommandText = @"
+                 INSERT INTO Guests
+                 (guest_id, user_id, full_name, phone, email)
+                VALUES
+                (:p_guestid, :p_userid, :p_fullname, :p_phone, :p_email)";
 
-            // 1. Guests
-            dtGuests.Rows.Add(guestRow);
-            builder1 = new OracleCommandBuilder(adapter1);
-            adapter1.Update(ds1, "Guests");
-            // 2. Reservations
-            dtRes.Rows.Add(resRow);
-            builder2 = new OracleCommandBuilder(adapter2);
-            adapter2.Update(ds2, "Reservations");
+                guestCmd.Parameters.Add("p_guestid", guestID);
+                guestCmd.Parameters.Add("p_userid", user_id);
+                guestCmd.Parameters.Add("p_fullname", textBox2.Text);
+                guestCmd.Parameters.Add("p_phone", textBox3.Text);
+                guestCmd.Parameters.Add("p_email", textBox4.Text);
 
-            // 3. Rooms
-            builder0 = new OracleCommandBuilder(adapter0);
-            adapter0.Update(ds0, "Rooms");
+                guestCmd.ExecuteNonQuery();
 
-            // 4. Payments
-            dtpay.Rows.Add(payRow);
-            builder3 = new OracleCommandBuilder(adapter3);
-            adapter3.Update(ds3, "Payments");
+                // Insert Reservation
+                OracleCommand resCmd = new OracleCommand();
+                resCmd.Connection = conn;
+                resCmd.CommandText = @"
+                 INSERT INTO Reservations
+                  (reservation_id, room_id, guest_id, full_name,
+                    check_in_date, check_out_date, status)
+                     VALUES
+                   (:p_resid, :p_roomid, :p_guestid, :p_fullname,
+                   :p_checkin, :p_checkout, 'Booked')";
+
+                resCmd.Parameters.Add("p_resid", reservationID);
+                resCmd.Parameters.Add("p_roomid", selectedRoomID);
+                resCmd.Parameters.Add("p_guestid", guestID);
+                resCmd.Parameters.Add("p_fullname", textBox2.Text);
+                resCmd.Parameters.Add("p_checkin", dateTimePicker1.Value);
+                resCmd.Parameters.Add("p_checkout", dateTimePicker2.Value);
+
+                resCmd.ExecuteNonQuery();
+
+                // Update Room Status
+                OracleCommand roomCmd = new OracleCommand();
+                roomCmd.Connection = conn;
+                roomCmd.CommandText = "UPDATE Rooms SET status='Occupied' WHERE room_id=:id";
+
+                roomCmd.Parameters.Add("id", selectedRoomID);
+                roomCmd.ExecuteNonQuery();
+
+                // Insert Payment
+                int days = (dateTimePicker2.Value - dateTimePicker1.Value).Days;
+                int totalprice = selectedprice * days;
+
+                OracleCommand payCmd = new OracleCommand();
+                payCmd.Connection = conn;
+                payCmd.CommandText = @"
+                 INSERT INTO Payments
+                 (payment_id, reservation_id, amount, payment_method)
+                  VALUES
+                    (:p_paymentid, :p_resid, :p_amount, 'Card')";
+
+                payCmd.Parameters.Add("pid", paymentID);
+                payCmd.Parameters.Add("rid", reservationID);
+                payCmd.Parameters.Add("amount", totalprice);
+
+                payCmd.ExecuteNonQuery();
+                lastReservationID = reservationID;
+
+                MessageBox.Show("Reservation added successfully");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+            finally
+            {
+                conn.Close();
+            }
+
         }
 
         private void button4_Click(object sender, EventArgs e)
@@ -267,9 +263,6 @@ namespace Hotel_system
 
                 MessageBox.Show("Booking cancelled successfully!");
 
-                ds0.Clear(); adapter0.Fill(ds0, "Rooms");
-                ds2.Clear(); adapter2.Fill(ds2, "Reservations");
-
                 if (!string.IsNullOrWhiteSpace(textBox1.Text))
                     textBox6_TextChanged(sender, e);
             }
@@ -284,6 +277,53 @@ namespace Hotel_system
 
         }
 
+        private void button5_Click(object sender, EventArgs e)
+        {
+            OracleConnection conn = new OracleConnection(constr);
+            conn.Open();
 
+            OracleCommand cmd = new OracleCommand();
+            cmd.Connection = conn;
+            cmd.CommandText = "GetRoomPrice";
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            cmd.Parameters.Add("r_id", selectedRoomID);
+
+            OracleParameter outParam = new OracleParameter();
+            outParam.ParameterName = "room_price";
+            outParam.OracleDbType = OracleDbType.Int32;
+            outParam.Direction = ParameterDirection.Output;
+
+            cmd.Parameters.Add(outParam);
+
+            cmd.ExecuteNonQuery();
+
+            MessageBox.Show("Room Price = " + outParam.Value.ToString());
+
+            conn.Close();
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            OracleConnection conn = new OracleConnection(constr);
+            conn.Open();
+
+            OracleCommand cmd = new OracleCommand();
+            cmd.Connection = conn;
+            cmd.CommandText = "GetAvailableRooms";
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            cmd.Parameters.Add("room_cursor", OracleDbType.RefCursor).Direction = ParameterDirection.Output;
+
+            OracleDataReader dr = cmd.ExecuteReader();
+
+            DataTable dt = new DataTable();
+            dt.Load(dr);
+
+            dataGridView1.DataSource = dt;
+
+            dr.Close();
+            conn.Close();
+        }
     }
 }
