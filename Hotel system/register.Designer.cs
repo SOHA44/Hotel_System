@@ -117,7 +117,7 @@
             // 
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Script MT Bold", 14F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(561, 590);
+            this.label5.Location = new System.Drawing.Point(522, 586);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(317, 34);
             this.label5.TabIndex = 8;
