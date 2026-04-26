@@ -60,8 +60,9 @@ namespace Hotel_system
             }
 
             if (role == "Receptionist" || role == "Admin") {
-                Form1 f=new Form1();
-                f.Show();
+           
+                Menu m = new Menu();
+                m.Show();
                 this.Hide();
 
             

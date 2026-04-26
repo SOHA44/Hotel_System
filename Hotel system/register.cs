@@ -79,6 +79,11 @@ namespace Hotel_system
             }
         }
 
-  
+        private void button2_Click(object sender, EventArgs e)
+        {
+            login l = new login();
+            l.Show();
+            this.Close();
+        }
     }
 }

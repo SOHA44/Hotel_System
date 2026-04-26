@@ -14,7 +14,7 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace Hotel_system
 {
-    public partial class Form1 : Form
+    public partial class booking : Form
     {
         string constr = login.constr;
         bool open = false;
@@ -34,7 +34,7 @@ namespace Hotel_system
         OracleCommandBuilder builder2;
         OracleCommandBuilder builder3;
 
-        public Form1()
+        public booking()
         {
             InitializeComponent();
         }
@@ -237,10 +237,19 @@ namespace Hotel_system
             this.Close();
         }
 
+        private void button4_Click(object sender, EventArgs e)
+        {
+            open = true; 
+            Menu m = new Menu();
+            m.Show();
+            this.Close();
+        }
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
         {
             if(!open)
                 Application.Exit();
         }
+
+      
     }
 }
