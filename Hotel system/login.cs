@@ -13,7 +13,7 @@ namespace Hotel_system
 {
     public partial class login : Form
     {
-        public static string constr = "Data Source=ORCL;User Id=hr;Password=hr;";
+        public static string constr = "Data Source=orcl2;User Id=scott;Password=scott;";
         public static int user_id=0;
         public login()
         {
@@ -86,8 +86,7 @@ namespace Hotel_system
     
         }
 
-       
-
+      
         private void button2_Click(object sender, EventArgs e)
         {
             
