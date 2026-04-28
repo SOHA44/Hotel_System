@@ -61,3 +61,19 @@ C:\Users\hodas\OneDrive - Faculty of Computer and Information Sciences (Ain Sham
 C:\Users\hodas\OneDrive - Faculty of Computer and Information Sciences (Ain Shams University)\Desktop\New folder (3)\Hotel system\obj\Debug\Hotel system.exe
 C:\Users\hodas\OneDrive - Faculty of Computer and Information Sciences (Ain Shams University)\Desktop\New folder (3)\Hotel system\obj\Debug\Hotel system.pdb
 >>>>>>> f6992912473a62a7b610fd69850f7a43cc7d21db
+C:\Users\hodas\OneDrive - Faculty of Computer and Information Sciences (Ain Shams University)\Desktop\New folder (4)\Hotel system\bin\Debug\Hotel system.exe.config
+C:\Users\hodas\OneDrive - Faculty of Computer and Information Sciences (Ain Shams University)\Desktop\New folder (4)\Hotel system\bin\Debug\Hotel system.exe
+C:\Users\hodas\OneDrive - Faculty of Computer and Information Sciences (Ain Shams University)\Desktop\New folder (4)\Hotel system\bin\Debug\Hotel system.pdb
+C:\Users\hodas\OneDrive - Faculty of Computer and Information Sciences (Ain Shams University)\Desktop\New folder (4)\Hotel system\obj\Debug\Hotel system.csproj.AssemblyReference.cache
+C:\Users\hodas\OneDrive - Faculty of Computer and Information Sciences (Ain Shams University)\Desktop\New folder (4)\Hotel system\obj\Debug\Hotel system.exe.config
+C:\Users\hodas\OneDrive - Faculty of Computer and Information Sciences (Ain Shams University)\Desktop\New folder (4)\Hotel system\obj\Debug\Hotel_system.booking.resources
+C:\Users\hodas\OneDrive - Faculty of Computer and Information Sciences (Ain Shams University)\Desktop\New folder (4)\Hotel system\obj\Debug\Hotel_system.Guest.resources
+C:\Users\hodas\OneDrive - Faculty of Computer and Information Sciences (Ain Shams University)\Desktop\New folder (4)\Hotel system\obj\Debug\Hotel_system.login.resources
+C:\Users\hodas\OneDrive - Faculty of Computer and Information Sciences (Ain Shams University)\Desktop\New folder (4)\Hotel system\obj\Debug\Hotel_system.manage_services.resources
+C:\Users\hodas\OneDrive - Faculty of Computer and Information Sciences (Ain Shams University)\Desktop\New folder (4)\Hotel system\obj\Debug\Hotel_system.Menu.resources
+C:\Users\hodas\OneDrive - Faculty of Computer and Information Sciences (Ain Shams University)\Desktop\New folder (4)\Hotel system\obj\Debug\Hotel_system.Properties.Resources.resources
+C:\Users\hodas\OneDrive - Faculty of Computer and Information Sciences (Ain Shams University)\Desktop\New folder (4)\Hotel system\obj\Debug\Hotel_system.register.resources
+C:\Users\hodas\OneDrive - Faculty of Computer and Information Sciences (Ain Shams University)\Desktop\New folder (4)\Hotel system\obj\Debug\Hotel system.csproj.GenerateResource.cache
+C:\Users\hodas\OneDrive - Faculty of Computer and Information Sciences (Ain Shams University)\Desktop\New folder (4)\Hotel system\obj\Debug\Hotel system.csproj.CoreCompileInputs.cache
+C:\Users\hodas\OneDrive - Faculty of Computer and Information Sciences (Ain Shams University)\Desktop\New folder (4)\Hotel system\obj\Debug\Hotel system.exe
+C:\Users\hodas\OneDrive - Faculty of Computer and Information Sciences (Ain Shams University)\Desktop\New folder (4)\Hotel system\obj\Debug\Hotel system.pdb

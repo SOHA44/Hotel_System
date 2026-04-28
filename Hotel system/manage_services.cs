@@ -14,7 +14,7 @@ namespace Hotel_system
 {
     public partial class manage_services : Form
     {
-        string constr = "Data Source=orcl2;User Id=scott;Password=scott;";
+        string constr = "Data Source=ORCL;User Id=hr;Password=hr;";
         OracleConnection conn;
         public manage_services()
         {
