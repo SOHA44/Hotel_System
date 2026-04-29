@@ -65,3 +65,4 @@ C:\Users\hp\Source\Repos\Hotel_System\Hotel system\bin\Debug\CrystalDecisions.Wi
 C:\Users\hp\Source\Repos\Hotel_System\Hotel system\obj\Debug\Hotel system.csproj.AssemblyReference.cache
 C:\Users\hp\Source\Repos\Hotel_System\Hotel system\obj\Debug\Hotel_system.report1.resources
 C:\Users\hp\Source\Repos\Hotel_System\Hotel system\obj\Debug\Hotel_system.reports.resources
+C:\Users\hp\Source\Repos\Hotel_System\Hotel system\obj\Debug\Hotel_system.report2.resources

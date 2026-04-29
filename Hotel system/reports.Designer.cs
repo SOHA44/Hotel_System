@@ -54,8 +54,9 @@ namespace Hotel_system
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(233, 60);
             this.button2.TabIndex = 1;
-            this.button2.Text = "report2";
+            this.button2.Text = "Payment Report";
             this.button2.UseVisualStyleBackColor = false;
+            this.button2.Click += new System.EventHandler(this.button2_Click);
             // 
             // button3
             // 
@@ -91,7 +92,7 @@ namespace Hotel_system
             this.Controls.Add(this.button2);
             this.Controls.Add(this.button1);
             this.Name = "reports";
-            this.Text = "Reports";
+            this.Text = "reports";
             this.ResumeLayout(false);
             this.PerformLayout();
 

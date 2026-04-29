@@ -35,5 +35,12 @@ namespace Hotel_system
             mn.Show();
             this.Close();
         }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            report2 rp = new report2();
+            rp.Show();
+            this.Close();
+        }
     }
 }
