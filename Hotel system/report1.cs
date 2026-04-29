@@ -12,7 +12,7 @@ namespace Hotel_system
 {
     public partial class report1 : Form
     {
-        CrystalReport5 cr;
+        CrystalReport2 cr;
         public report1()
         {
             InitializeComponent();
@@ -22,7 +22,7 @@ namespace Hotel_system
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            cr = new CrystalReport5();
+            cr = new CrystalReport2();
             crystalReportViewer1.ReportSource = cr;
         }
         private void button1_Click(object sender, EventArgs e)
