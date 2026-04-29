@@ -39,5 +39,16 @@ namespace Hotel_system
             this.Close();
         }
 
+        private void Menu_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button4_Click(object sender, EventArgs e)
+        {
+            reports rps = new reports();
+            rps.Show();
+            this.Close();
+        }
     }
 }
