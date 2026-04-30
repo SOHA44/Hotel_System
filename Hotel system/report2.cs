@@ -13,7 +13,7 @@ namespace Hotel_system
     public partial class report2 : Form
 
     {
-        CrystalReport8 rpt;
+        Paymentreport rpt;
         public report2()
         {
             InitializeComponent();
@@ -26,7 +26,7 @@ namespace Hotel_system
 
         private void button1_Click(object sender, EventArgs e)
         {
-            rpt = new CrystalReport8();
+            rpt = new Paymentreport();
             rpt.SetParameterValue("FromDate", dateTimePicker1.Value);
             rpt.SetParameterValue("ToDate", dateTimePicker2.Value);
 

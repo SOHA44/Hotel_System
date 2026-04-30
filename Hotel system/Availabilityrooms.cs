@@ -16,14 +16,14 @@ namespace Hotel_system {
     using CrystalDecisions.CrystalReports.Engine;
     
     
-    public class CrystalReport5 : ReportClass {
+    public class Availabilityrooms : ReportClass {
         
-        public CrystalReport5() {
+        public Availabilityrooms() {
         }
         
         public override string ResourceName {
             get {
-                return "CrystalReport5.rpt";
+                return "Availabilityrooms.rpt";
             }
             set {
                 // Do nothing
@@ -41,7 +41,7 @@ namespace Hotel_system {
         
         public override string FullResourceName {
             get {
-                return "Hotel_system.CrystalReport5.rpt";
+                return "Hotel_system.Availabilityrooms.rpt";
             }
             set {
                 // Do nothing
@@ -66,7 +66,7 @@ namespace Hotel_system {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.CrystalReports.Engine.Section Section3 {
+        public CrystalDecisions.CrystalReports.Engine.Section GroupHeaderSection1 {
             get {
                 return this.ReportDefinition.Sections[2];
             }
@@ -74,7 +74,7 @@ namespace Hotel_system {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.CrystalReports.Engine.Section Section4 {
+        public CrystalDecisions.CrystalReports.Engine.Section Section3 {
             get {
                 return this.ReportDefinition.Sections[3];
             }
@@ -82,17 +82,33 @@ namespace Hotel_system {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.CrystalReports.Engine.Section Section5 {
+        public CrystalDecisions.CrystalReports.Engine.Section GroupFooterSection1 {
             get {
                 return this.ReportDefinition.Sections[4];
+            }
+        }
+        
+        [Browsable(false)]
+        [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+        public CrystalDecisions.CrystalReports.Engine.Section Section4 {
+            get {
+                return this.ReportDefinition.Sections[5];
+            }
+        }
+        
+        [Browsable(false)]
+        [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+        public CrystalDecisions.CrystalReports.Engine.Section Section5 {
+            get {
+                return this.ReportDefinition.Sections[6];
             }
         }
     }
     
     [System.Drawing.ToolboxBitmapAttribute(typeof(CrystalDecisions.Shared.ExportOptions), "report.bmp")]
-    public class CachedCrystalReport5 : Component, ICachedReport {
+    public class CachedAvailabilityrooms : Component, ICachedReport {
         
-        public CachedCrystalReport5() {
+        public CachedAvailabilityrooms() {
         }
         
         [Browsable(false)]
@@ -129,7 +145,7 @@ namespace Hotel_system {
         }
         
         public virtual CrystalDecisions.CrystalReports.Engine.ReportDocument CreateReport() {
-            CrystalReport5 rpt = new CrystalReport5();
+            Availabilityrooms rpt = new Availabilityrooms();
             rpt.Site = this.Site;
             return rpt;
         }

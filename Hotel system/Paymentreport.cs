@@ -16,14 +16,14 @@ namespace Hotel_system {
     using CrystalDecisions.CrystalReports.Engine;
     
     
-    public class CrystalReport8 : ReportClass {
+    public class Paymentreport : ReportClass {
         
-        public CrystalReport8() {
+        public Paymentreport() {
         }
         
         public override string ResourceName {
             get {
-                return "CrystalReport8.rpt";
+                return "Paymentreport.rpt";
             }
             set {
                 // Do nothing
@@ -41,7 +41,7 @@ namespace Hotel_system {
         
         public override string FullResourceName {
             get {
-                return "Hotel_system.CrystalReport8.rpt";
+                return "Hotel_system.Paymentreport.rpt";
             }
             set {
                 // Do nothing
@@ -122,9 +122,9 @@ namespace Hotel_system {
     }
     
     [System.Drawing.ToolboxBitmapAttribute(typeof(CrystalDecisions.Shared.ExportOptions), "report.bmp")]
-    public class CachedCrystalReport8 : Component, ICachedReport {
+    public class CachedPaymentreport : Component, ICachedReport {
         
-        public CachedCrystalReport8() {
+        public CachedPaymentreport() {
         }
         
         [Browsable(false)]
@@ -161,7 +161,7 @@ namespace Hotel_system {
         }
         
         public virtual CrystalDecisions.CrystalReports.Engine.ReportDocument CreateReport() {
-            CrystalReport8 rpt = new CrystalReport8();
+            Paymentreport rpt = new Paymentreport();
             rpt.Site = this.Site;
             return rpt;
         }
