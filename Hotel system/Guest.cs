@@ -182,8 +182,8 @@ namespace Hotel_system
                 roomCmd.ExecuteNonQuery();
 
                 OracleCommand payCmd = new OracleCommand(
-                    @"INSERT INTO Payments (payment_id, reservation_id, amount, payment_method)
-                      VALUES (:payId, :resId, :amount, 'Card')", conn);
+                    @"INSERT INTO Payments (payment_id, reservation_id, amount, payment_date, payment_method)
+                      VALUES (:payId, :resId, :amount,SYSDATE ,'Card')", conn);
 
                 payCmd.Parameters.Add("payId", paymentID);
                 payCmd.Parameters.Add("resId", reservationID);
